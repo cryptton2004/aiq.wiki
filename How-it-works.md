@@ -1,6 +1,6 @@
 aiq is one program on your PC. It reads each project's ait, starts headless workers, has the work reviewed blind, gates it, and publishes it to main. Code decides what happens next. Models only build, review and plan. This page shows that flow and the few places where it stops for you.
 
-*Checked against aiq v0.6.8, 4 December 2026.*
+*Checked against aiq v0.7, 4 December 2026.*
 
 **Key:** blue = aiq, the referee (code, no model) · purple = worker (claude or codex, headless) · rounded white = issue state in ait · orange = needs you · red dashed = rework loop · green = policy (picks the order)
 
@@ -35,7 +35,7 @@ Across projects, a free slot goes to the project that has had the least worker t
 - The breaker opens on a red main, repeated failed jobs, a rate limit, or too many jobs per publish
 - While a project has 5 open needs-you items, it starts no new builds
 - Peak-hours window (off by default)
-- Two gates that share a resource, such as LocalDB, never run at the same time
+- Two gates that share a resource, such as a test database, never run at the same time
 - The gate and aiq's config are protected paths
 - Loop caps on rework, evidence holds and watchdog stops
 
@@ -49,25 +49,10 @@ Projects never share a tracker or a main. They share only the PC's worker slots,
 
 | Dies during | What aiq does on the next tick |
 |---|---|
-| A gate | Runs the gate again. About 15 minutes lost, nothing else. |
+| A gate | Runs the gate again. One gate run is lost, nothing else. |
 | After a green gate, before publish | Finds the tree in the gate cache and publishes without a new gate, after re-checking the reviews. |
 | After publish, before `ait done` | Sees the merge on main, closes the issue and cleans up. |
 | A worker, or a reboot | Kills any leftover process and resumes the same session once. A second interruption blocks the issue with the reason. |
 | A worker that stalls or loops | Stops it and resumes it once with a note naming the loop. A second stop blocks it. |
 | A gate that hangs | Stops it after 10 minutes with no CPU use and gates again without charging anyone. A second hang asks you. |
 | `aiq run` itself | Task Scheduler restarts it. If it stays down, `aiq status`, the dashboard and every ait or aiq command show "aiq run stopped n min ago" in red. |
-
-## Where the build is
-
-| Slice | What it does | State |
-|---|---|---|
-| S1 | Dirt in your checkout never blocks a publish | built |
-| S2 | A reviewed issue merges with no session open | built |
-| S3 | A restart loses at most one gate | built |
-| S4 | Batches of 3, gate canary | built |
-| S5 | Build workers start within a minute | built |
-| S6 | Blind review, frame jobs, refinery | built |
-| S7 | Interactive sessions, `aiq push` | built |
-| S8 | Dashboard and the Waits on me page | built |
-| S9 | Game repo runs on aiq | since 2 December |
-| S4b | Second project | waits on your pick |
