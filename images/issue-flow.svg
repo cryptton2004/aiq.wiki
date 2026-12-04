@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 680" width="1400" height="680" role="img" aria-label="Swimlane diagram. An issue moves from idea through a frame job to ready, aiq claims it and starts a build worker in its own worktree, aiq checks evidence and submits it, a worker from another engine reviews it blind, aiq batches up to three issues, runs the gate in the gate worktree and publishes to main with a fast-forward. Review rejections and red gates loop back to ready and resume the builder's session; a second refusal blocks the issue and asks you." xmlns:c2pa="http://c2pa.org/manifest"><style>
+.lane{fill:#eceff4} .lane2{fill:#f6f7f9}
+.ln{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#17202b} .ls{font:400 11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#5b6675}
+.b-aiq{fill:#e3edf9;stroke:#1f5fae;stroke-width:1.5}
+.b-work{fill:#efe7f8;stroke:#6a3fa0;stroke-width:1.5}
+.b-you{fill:#fcefd9;stroke:#a85d00;stroke-width:1.5}
+.b-pol{fill:#dff3ef;stroke:#0f7a6c;stroke-width:1.5}
+.b-ait{fill:#ffffff;stroke:#3d4a5c;stroke-width:1.2}
+.b-git{fill:#ffffff;stroke:#c9d0da;stroke-width:1.2}
+.t{font:600 13px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#17202b} .s{font:400 11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#17202b} .m{font:500 10px ui-monospace,Consolas,monospace;fill:#5b6675}
+.pill{font:500 12px ui-monospace,Consolas,monospace;fill:#3d4a5c}
+.flow{fill:none;stroke:#17202b;stroke-width:1.6}
+.dot{fill:none;stroke:#5b6675;stroke-width:1.2;stroke-dasharray:2 3}
+.redo{fill:none;stroke:#c03a2b;stroke-width:1.8;stroke-dasharray:6 4}
+.yous{fill:none;stroke:#a85d00;stroke-width:1.6}
+.lab{font:500 11px system-ui,-apple-system,"Segoe UI",sans-serif;fill:#17202b;paint-order:stroke;stroke:#ffffff;stroke-width:4px;stroke-linejoin:round}
+.lab.r{fill:#c03a2b} .lab.y{fill:#a85d00} .lab.mut{fill:#5b6675}
+.mk-fg{fill:#17202b} .mk-redo{fill:#c03a2b} .mk-you{fill:#a85d00} .mk-mut{fill:#5b6675}
+ text{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}</style><rect width="1400" height="680" fill="#ffffff"/>
+      <defs>
+        <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-fg"/></marker>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-redo"/></marker>
+        <marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-you"/></marker>
+        <marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-mut"/></marker>
+      </defs>
+
+      <!-- lanes -->
+      <rect x="0" y="30" width="1400" height="100" class="lane"/>
+      <rect x="0" y="135" width="1400" height="80" class="lane2"/>
+      <rect x="0" y="220" width="1400" height="145" class="lane"/>
+      <rect x="0" y="370" width="1400" height="90" class="lane2"/>
+      <rect x="0" y="465" width="1400" height="75" class="lane"/>
+      <rect x="0" y="545" width="1400" height="125" class="lane2"/>
+      <text x="14" y="76" class="ln">You</text><text x="14" y="93" class="ls">needs-you points</text>
+      <text x="14" y="171" class="ln">ait</text><text x="14" y="188" class="ls">issue state</text>
+      <text x="14" y="288" class="ln">aiq</text><text x="14" y="305" class="ls">referee, code</text>
+      <text x="14" y="411" class="ln">Workers</text><text x="14" y="428" class="ls">models, headless</text>
+      <text x="14" y="499" class="ln">git</text><text x="14" y="516" class="ls">per project</text>
+      <text x="14" y="600" class="ln">Loops</text><text x="14" y="617" class="ls">rework, capped</text>
+
+      <!-- owner lane -->
+      <rect x="130" y="46" width="120" height="68" rx="5" class="b-you"/>
+      <text x="190" y="72" text-anchor="middle" class="t">File issues</text>
+      <text x="190" y="90" text-anchor="middle" class="s">promote agent</text>
+      <text x="190" y="104" text-anchor="middle" class="s">ideas, delegate</text>
+      <rect x="270" y="46" width="260" height="68" rx="5" class="b-you"/>
+      <text x="400" y="72" text-anchor="middle" class="t">Answer blocked items</text>
+      <text x="400" y="90" text-anchor="middle" class="s">one question each, with options</text>
+      <text x="400" y="104" text-anchor="middle" class="s">and a recommended answer</text>
+      <rect x="830" y="46" width="260" height="68" rx="5" class="b-you"/>
+      <text x="960" y="72" text-anchor="middle" class="t">Sign off high-risk changes</text>
+      <text x="960" y="90" text-anchor="middle" class="s">low risk: gate only · standard:</text>
+      <text x="960" y="104" text-anchor="middle" class="s">one blind review · high: + you</text>
+      <rect x="1110" y="46" width="280" height="68" rx="5" class="b-you"/>
+      <text x="1250" y="72" text-anchor="middle" class="t">Release held publishes</text>
+      <text x="1250" y="90" text-anchor="middle" class="s">protected path: aiq allow, or Land it</text>
+      <text x="1250" y="104" text-anchor="middle" class="s">your edit on the same file: clear it</text>
+
+      <!-- ait lane pills -->
+      <rect x="130" y="155" width="120" height="40" rx="20" class="b-ait"/><text x="190" y="180" text-anchor="middle" class="pill">idea · planned</text>
+      <rect x="270" y="155" width="120" height="40" rx="20" class="b-ait"/><text x="330" y="180" text-anchor="middle" class="pill">blocked</text>
+      <rect x="410" y="155" width="120" height="40" rx="20" class="b-ait"/><text x="470" y="180" text-anchor="middle" class="pill">ready</text>
+      <rect x="650" y="155" width="160" height="40" rx="20" class="b-ait"/><text x="730" y="180" text-anchor="middle" class="pill">in progress</text>
+      <rect x="850" y="155" width="380" height="40" rx="20" class="b-ait"/><text x="1040" y="180" text-anchor="middle" class="pill">in review</text>
+      <rect x="1250" y="155" width="140" height="40" rx="20" class="b-ait"/><text x="1320" y="180" text-anchor="middle" class="pill">done</text>
+
+      <!-- aiq lane -->
+      <rect x="550" y="255" width="120" height="90" rx="5" class="b-aiq"/>
+      <text x="610" y="282" text-anchor="middle" class="t">Claim</text>
+      <text x="610" y="300" text-anchor="middle" class="s">make worktree,</text>
+      <text x="610" y="314" text-anchor="middle" class="s">write the brief</text>
+      <text x="610" y="335" text-anchor="middle" class="m">once a slot frees</text>
+      <rect x="830" y="255" width="120" height="90" rx="5" class="b-aiq"/>
+      <text x="890" y="282" text-anchor="middle" class="t">Submit</text>
+      <text x="890" y="300" text-anchor="middle" class="s">evidence check,</text>
+      <text x="890" y="314" text-anchor="middle" class="s">protected paths</text>
+      <text x="890" y="335" text-anchor="middle" class="m">pregate check first</text>
+      <rect x="1110" y="255" width="120" height="90" rx="5" class="b-aiq"/>
+      <text x="1170" y="282" text-anchor="middle" class="t">Gate</text>
+      <text x="1170" y="300" text-anchor="middle" class="s">batch up to 3,</text>
+      <text x="1170" y="314" text-anchor="middle" class="s">split if red</text>
+      <text x="1170" y="335" text-anchor="middle" class="m">runs beside builds</text>
+      <rect x="1250" y="255" width="140" height="90" rx="5" class="b-aiq"/>
+      <text x="1320" y="282" text-anchor="middle" class="t">Publish</text>
+      <text x="1320" y="300" text-anchor="middle" class="s">proof merge, CAS</text>
+      <text x="1320" y="314" text-anchor="middle" class="s">ait done, clean up</text>
+      <text x="1320" y="335" text-anchor="middle" class="m">CAS, ff-only</text>
+
+      <!-- worker lane -->
+      <rect x="130" y="380" width="120" height="70" rx="5" class="b-work"/>
+      <text x="190" y="404" text-anchor="middle" class="t">Frame</text>
+      <text x="190" y="421" text-anchor="middle" class="s">split into issues</text>
+      <text x="190" y="439" text-anchor="middle" class="m">also when idle</text>
+      <rect x="690" y="380" width="120" height="70" rx="5" class="b-work"/>
+      <text x="750" y="404" text-anchor="middle" class="t">Build</text>
+      <text x="750" y="421" text-anchor="middle" class="s">claude or codex</text>
+      <text x="750" y="439" text-anchor="middle" class="m">watchdog · budget</text>
+      <rect x="970" y="380" width="120" height="70" rx="5" class="b-work"/>
+      <text x="1030" y="404" text-anchor="middle" class="t">Blind review</text>
+      <text x="1030" y="421" text-anchor="middle" class="s">other engine</text>
+      <text x="1030" y="439" text-anchor="middle" class="m">+ project's rules</text>
+
+      <!-- git lane -->
+      <rect x="550" y="478" width="260" height="50" rx="4" class="b-git"/>
+      <text x="680" y="499" text-anchor="middle" class="t">Task worktree</text>
+      <text x="680" y="516" text-anchor="middle" class="s">branch task/ID, the worker's only folder</text>
+      <rect x="1110" y="478" width="120" height="50" rx="4" class="b-git"/>
+      <text x="1170" y="499" text-anchor="middle" class="t">Gate worktree</text>
+      <text x="1170" y="516" text-anchor="middle" class="s">detached</text>
+      <rect x="1250" y="478" width="140" height="50" rx="4" class="b-git"/>
+      <text x="1320" y="499" text-anchor="middle" class="t">main</text>
+      <text x="1320" y="516" text-anchor="middle" class="s">your checkout, ff-only</text>
+
+      <!-- owner arrows -->
+      <path d="M190 114V153" class="yous" marker-end="url(#ay)"/>
+      <path d="M330 155V116" class="yous" marker-end="url(#ay)"/>
+      <path d="M470 114V153" class="yous" marker-end="url(#ay)"/>
+      <text x="338" y="140" class="lab y">asks</text>
+      <text x="478" y="140" class="lab y">answer</text>
+
+      <!-- main flow -->
+      <path d="M190 195V378" class="flow" marker-end="url(#a)"/>
+      <text x="198" y="240" class="lab">frame job</text>
+      <path d="M250 415H470V197" class="flow" marker-end="url(#a)"/>
+      <text x="300" y="408" class="lab">child issues</text>
+      <path d="M530 175H610V253" class="flow" marker-end="url(#a)"/>
+      <text x="570" y="168" text-anchor="middle" class="lab">dispatch</text>
+      <path d="M670 290H750V378" class="flow" marker-end="url(#a)"/>
+      <text x="710" y="283" text-anchor="middle" class="lab">start</text>
+      <path d="M810 415H890V347" class="flow" marker-end="url(#a)"/>
+      <text x="850" y="408" text-anchor="middle" class="lab">exits</text>
+      <path d="M950 290H1030V378" class="flow" marker-end="url(#a)"/>
+      <text x="990" y="283" text-anchor="middle" class="lab">diff only</text>
+      <path d="M1090 415H1150V347" class="flow" marker-end="url(#a)"/>
+      <text x="1120" y="408" text-anchor="middle" class="lab">MERGE</text>
+      <path d="M1230 300H1248" class="flow" marker-end="url(#a)"/>
+      <text x="1240" y="246" text-anchor="middle" class="lab">green</text>
+      <path d="M1320 345V476" class="flow" marker-end="url(#a)"/>
+      <text x="1328" y="420" class="lab">fast-forward</text>
+
+      <!-- state writes and folders -->
+      <path d="M650 255V197" class="dot" marker-end="url(#am)"/>
+      <path d="M890 255V197" class="dot" marker-end="url(#am)"/>
+      <path d="M1320 255V197" class="dot" marker-end="url(#am)"/>
+      <path d="M610 345V476" class="dot" marker-end="url(#am)"/>
+      <path d="M750 450V476" class="dot" marker-end="url(#am)"/>
+      <path d="M1200 345V476" class="dot" marker-end="url(#am)"/>
+      <text x="618" y="420" class="lab mut">creates</text>
+      <text x="1208" y="420" class="lab mut">runs in</text>
+
+      <!-- rework -->
+      <path d="M1030 450V600H520V197" class="redo" marker-end="url(#ar)"/>
+      <path d="M1170 528V600H1030" class="redo"/>
+      <text x="1038" y="590" class="lab r">review rejects</text>
+      <text x="1178" y="590" class="lab r">red alone, conflict</text>
+      <text x="770" y="590" text-anchor="middle" class="lab r">back to ready · resumes the builder's session, or a fresh one if it's too big</text>
+      <text x="770" y="625" text-anchor="middle" class="lab r">2nd refusal for the same cause, or 3rd in all → blocked, asks you</text>
+      <text x="770" y="645" text-anchor="middle" class="lab mut">conflicts try the refinery first · aiq re-points misnamed test keys itself, else an evidence job · a false red can be gated again with no rebuild · a hung gate is retried</text>
+    <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiNDU3Mjk3NC04M2FiLTQ0NTctOWIxMy1mZjRmODBiYTQxM2EAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaOIr4YfYPG8Nd5dmoU+94gEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMTFkNzFmZC02MGM2LTRkNDMtODU2NS0zODdhOGYzMzg0MGFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNorcqH8vqB+YmB+QUSC8wkngAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggOEdB0JuStH64HZ3kbA/X+Bn10goQgXo52uXaaiw1DeWkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGlvzJ7xsip6SlOw3U9KXiUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFAR1bgugXkzgurQKfKBut52pcqoeSai8E6qw9fMZKNLZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTEKZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmI0NTcyOTc0LTgzYWItNDQ1Ny05YjEzLWZmNGY4MGJhNDEzYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjdlZmM0ZWU5LTc2NTItNDI2NC05ZGE2LWJjNGM1OTMyMTVhNHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCA4R0HQm5K0frgdneRsD9f4GfXSChCBejna5dpqLDUN5aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggVLOUWY19UO9hj4RSiagCky7bMQwsUhbemdW9plHZgUWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg+RTpTkT+mdpN6r72lJpntmNEsnyMHYTwBelMMEBfep90Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKAcOgJwqliaYSGN2pbl/ZySkEXYNPmBjsgXSh3vVNYKZdBDz6A/BrkGic7deh8Bot+84hlkEdC0Lt5GBd0m54I=</c2pa:manifest></metadata></svg>
